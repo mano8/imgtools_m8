@@ -7,6 +7,11 @@ updates:
     labels:
       - "dependencies"
       - "python"
+    # OpenCV 5.1 cannot load the .pb super-resolution models; keep Dependabot
+    # from re-proposing it until the models ship as ONNX.
+    ignore:
+      - dependency-name: "opencv-contrib-python*"
+        versions: [">=5.1"]
 
   - package-ecosystem: "github-actions"
     directory: "/"

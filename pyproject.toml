@@ -31,7 +31,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dnn = ["opencv-contrib-python>=4.13.0.92"]
+# OpenCV 5.1 cannot load the bundled EDSR TensorFlow .pb models
+# (dnn_superres.readModel routes them to the new ONNX importer, which asserts
+# model_proto.has_graph()). Cap below 5.1 until the models ship as ONNX.
+dnn = ["opencv-contrib-python>=4.13.0.92,<5.1"]
 cli = ["colorama>=0.4.6"]
 test = [
     "pytest>=9.0.3",
