@@ -13,6 +13,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > entry below, dated at the tag's actual commit date, so the file no longer
 > carries two headings for one version.
 
+## [2.1.4] - unreleased
+
+### Fixed
+
+- **`dnn` extra capped at `opencv-contrib-python<5.1`.** OpenCV 5.1.0 cannot
+  load the bundled EDSR TensorFlow `.pb` super-resolution models:
+  `dnn_superres.readModel` routes them to the new ONNX importer, which fails
+  with `(-215:Assertion failed) model_proto.has_graph()`. A fresh
+  `pip install imgtools_m8[dnn]` on 2.1.3 resolves OpenCV 5.1 and DNN
+  upscaling breaks. 5.0.0 loads the models and the full suite passes.
+- **`requirements-dev.txt`: `opencv-contrib-python-headless>=5.0.0.93,<5.1`.**
+  Dependabot #82 had raised the floor to `>=5.1.0.95`, which forced the
+  broken OpenCV into the dev environment (3 upscaler tests fail). CI's
+  `.[cli,test]` install does not include OpenCV, so its checks stayed green.
+- Dependabot ignores `opencv-contrib-python*` `>=5.1` until the models ship
+  as ONNX.
+
+### Changed
+
+- CI: `actions/upload-artifact` bumped from 7.0.1 to 7.0.2 (#76) and
+  `pypa/gh-action-pypi-publish` from 1.14.2 to 1.14.3 (#77).
+- Dev dependencies: `types-psutil` requirement raised to
+  `>=7.2.2.20261122` (#80, #81) and `types-tqdm` to `>=4.70.0.20261122`
+  (#79).
+
 ## [2.1.3] - 2026-09-26
 
 ### Changed

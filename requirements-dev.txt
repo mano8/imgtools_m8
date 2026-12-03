@@ -1,7 +1,9 @@
 -r requirements.txt
 
 # Optional extras (needed for full test coverage)
-opencv-contrib-python-headless>=5.1.0.95
+# <5.1: OpenCV 5.1 cannot load the TensorFlow .pb super-resolution models
+# (see the dnn extra in pyproject.toml).
+opencv-contrib-python-headless>=5.0.0.93,<5.1
 colorama>=0.4.6
 
 # Testing
