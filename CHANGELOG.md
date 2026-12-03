@@ -30,6 +30,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Dependabot ignores `opencv-contrib-python*` `>=5.1` until the models ship
   as ONNX.
 
+### Changed
+
+- CI: `actions/upload-artifact` bumped from 7.0.1 to 7.0.2 (#76) and
+  `pypa/gh-action-pypi-publish` from 1.14.2 to 1.14.3 (#77).
+- Dev dependencies: `types-psutil` requirement raised to
+  `>=7.2.2.20261122` (#80, #81) and `types-tqdm` to `>=4.70.0.20261122`
+  (#79).
+
 ## [2.1.3] - 2026-09-26
 
 ### Changed
