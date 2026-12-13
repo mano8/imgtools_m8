@@ -13,6 +13,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 > entry below, dated at the tag's actual commit date, so the file no longer
 > carries two headings for one version.
 
+## [2.2.0] - 2026-12-13
+
+### Security
+
+- **`Pillow` floor raised to `>=13.0.0`** (`pyproject.toml` and
+  `requirements.txt`; was `>=12.2.0`). Pillow 13.0.0 is the only release with
+  the fixes for PYSEC-2026-4326 … PYSEC-2026-4343: decoder and encoder
+  memory-safety and DoS issues (raw `P;2L`/`P;4L` decoders, TIFF encoder
+  use-after-free and ColorMap over-read, FlashPix tile overflow, multi-frame
+  loaders, XBM ReDoS and others). With the old floor, an install could still
+  resolve a vulnerable 12.x. `media-worker-m8`, the sole consumer, already
+  ships `pillow==13.0.0` in its lock (since `1.0.3`) and raises its own floor
+  to `>=13.0.0`. **Why a minor:** an environment held on Pillow 12 can no
+  longer install this release.
+
+### Changed
+
+- Dev dependencies: `types-psutil` requirement raised to
+  `>=7.2.2.20261206` (#86) and `types-tqdm` to `>=4.70.0.20261204` (#85).
+
 ## [2.1.4] - 2026-12-03
 
 ### Fixed

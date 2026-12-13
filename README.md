@@ -32,7 +32,7 @@ pip install "git+https://github.com/mano8/imgtools_m8" --upgrade
 
 | Package | Required | Notes |
 | --- | --- | --- |
-| `Pillow>=12.2.0` | yes | Core image I/O and format conversion |
+| `Pillow>=13.0.0` | yes | Core image I/O and format conversion |
 | `pydantic>=2.13.4` | yes | Config validation |
 | `numpy>=2.4.6` | yes | Array support |
 | `opencv-contrib-python>=4.13.0.92` | no | DNN upscaling only — `pip install imgtools_m8[dnn]` |
