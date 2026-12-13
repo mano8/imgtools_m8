@@ -99,6 +99,37 @@ class TestColorModeConversion:
             assert decoded.format == "JPEG"
             assert decoded.mode in ("RGB", "L")
 
+    @pytest.mark.parametrize("image_size", [None, {"fixed_width": 4}])
+    def test_32_bit_int_source_encoded_as_png(self, image_size):
+        # Pillow 13 no longer writes mode "I" as PNG; Pillow 12 clipped the
+        # values to 0..65535 and wrote "I;16". The variant must keep that output.
+        values = [-70000, -5, 0, 1, 255, 300, 40000, 65535, 65536, 70000]
+        src = Image.new("I", (len(values), 1))
+        src.putdata(values)
+        buf = io.BytesIO()
+        src.save(buf, format="TIFF")
+        option: dict = {"formats": [{"ext": "PNG"}]}
+        if image_size:
+            option["image_size"] = image_size
+        variant = process_image(buf.getvalue(), [option])[0]
+        assert variant.format == "PNG"
+        with Image.open(io.BytesIO(variant.data)) as decoded:
+            assert decoded.format == "PNG"
+            assert decoded.mode == "I;16"
+            if not image_size:
+                assert list(decoded.get_flattened_data()) == [
+                    0,
+                    0,
+                    0,
+                    1,
+                    255,
+                    300,
+                    40000,
+                    65535,
+                    65535,
+                    65535,
+                ]
+
 
 # ---------------------------------------------------------------------------
 # max_byte_size is honoured

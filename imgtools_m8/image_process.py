@@ -286,6 +286,11 @@ class ImageProcessing:
             return img.convert("RGB")
         if fmt_val in ("PNG", "WEBP", "GIF") and img.mode == "CMYK":
             return img.convert("RGB")
+        if fmt_val == "PNG" and img.mode == "I":
+            # Pillow 13 refuses to write 32-bit "I" images as PNG (the format
+            # holds at most 16 bits a channel); Pillow 12 clipped them to 0..65535
+            # on save. Converting to "I;16" keeps that output exactly.
+            return img.convert("I;16")
         return img
 
     @staticmethod
