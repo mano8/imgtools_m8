@@ -24,7 +24,7 @@ classifiers = [
 ]
 requires-python = ">=3.12"
 dependencies = [
-    "Pillow>=12.2.0",
+    "Pillow>=13.0.0",
     "pydantic>=2.13.4",
     "numpy>=2.4.6",
     "platformdirs>=4.0",
