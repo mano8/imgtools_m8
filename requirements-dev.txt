@@ -18,6 +18,8 @@ debugpy>=1.8.22
 ruff>=0.15.16
 bandit>=1.9.4
 mypy>=2.1.0
+# lizard pinned exactly: its metrics define the CI complexity gate.
+lizard==1.26.1
 types-colorama>=0.4.15.20260508
 types-psutil>=7.2.2.20261206
 types-tqdm>=4.70.0.20261204
