@@ -42,7 +42,7 @@ test = [
     "coverage>=7.14.1",
     "ruff>=0.15.16",
     "mypy>=2.1.0",
-    "lizard==1.26.1",
+    "lizard==1.26.2",
 ]
 
 [project.urls]
